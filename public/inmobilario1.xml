@@ -1,0 +1,16 @@
+<propiedades>
+  <propiedad>
+    <id>1</id>
+    <tipo>casa</tipo>
+    <zona>Centro</zona>
+    <precio>300000</precio>
+    <descripcion>Casa moderna con jardín.</descripcion>
+  </propiedad>
+  <propiedad>
+    <id>2</id>
+    <tipo>apartamento</tipo>
+    <zona>Norte</zona>
+    <precio>150000</precio>
+    <descripcion>Apartamento con vista al mar.</descripcion>
+  </propiedad>
+</propiedades>

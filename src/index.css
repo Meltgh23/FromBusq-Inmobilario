@@ -1,26 +1,318 @@
-body {
-  font-family: Arial;
-  background-color: #f0f0f0;
-}
 
-.App {
-  padding: 20px;
-  max-width: 900px;
-  margin: auto;
-  background: white;
-}
+/* src/estilos/Login.css */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
 
-form {
+/* Fondo y contenedor principal con animaciones */
+.login-contenedor {
   display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e0f2f1, #c8e6c9); /* Gradiente de verde claro */
+  font-family: 'Poppins', sans-serif;
+  padding: 20px;
+  animation: fondoAnimado 15s ease infinite; /* Animación de fondo */
+}
+
+/* Animación de cambio de color para el fondo */
+@keyframes fondoAnimado {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Tarjeta del formulario de login */
+.login-tarjeta {
+  background-color: white;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  width: 100%;
+  max-width: 400px;
+  transform: translateY(0);
+  animation: entradaTarjeta 0.8s ease-out; /* Animación de entrada */
+}
+
+/* Animación para la tarjeta al aparecer */
+@keyframes entradaTarjeta {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Títulos y textos */
+.login-titulo {
+  color: #2e7d32; /* Verde oscuro */
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+.login-subtitulo {
+  color: #666;
+  margin-bottom: 30px;
+}
+
+/* Estilo del botón de Google */
+.boton-login-google {
+  display: inline-flex;
+  align-items: center;
   gap: 10px;
+  background-color: #4CAF50; /* Verde brillante */
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease; /* Transiciones suaves */
+}
+
+/* Animaciones al pasar el mouse por encima del botón */
+.boton-login-google:hover {
+  background-color: #43a047;
+  transform: translateY(-3px) scale(1.05); /* Efecto de "levantarse" y agrandarse */
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+.boton-login-google:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.icono-google {
+  width: 20px;
+  height: 20px;
+}
+.panel-agente-contenedor {
+  font-family: 'Poppins', sans-serif;
+  padding: 20px;
+  background-color: #f4f7f6; /* Un fondo gris muy claro */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.panel-agente-contenedor {
+  font-family: 'Poppins', sans-serif;
+  padding: 20px;
+  background-color: #f4f7f6; /* Un fondo gris muy claro */
+  min-height: 100vh;
+  /* CAMBIO AQUI: Añade estas dos propiedades */
+  position: relative; /* Permite posicionar elementos absolutos dentro de él */
+  overflow: hidden; /* Evita que el chat se desborde al hacer scroll */
+}
+
+
+/* Estilo general para los "cuadritos" */
+.seccion-panel {
+  background-color: white;
+  padding: 30px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  width: 90%;
+  max-width: 1000px;
+}
+
+.seccion-panel h3 {
+  color: #388e3c; 
+  margin-top: 0;
   margin-bottom: 20px;
 }
 
-table {
+hr {
+  border: 0;
+  height: 1px;
+  background: #e0e0e0;
+  margin: 20px 0;
+}
+
+/* Estilos para el buscador */
+.buscador {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.buscador select,
+.buscador input {
+  padding: 10px 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+/* Estilos para el formulario de agregar/editar propiedad */
+.formulario-crud form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.formulario-crud input,
+.formulario-crud textarea {
+  padding: 10px 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+.formulario-crud textarea {
+  grid-column: 1 / -1; /* Ocupa toda la fila */
+  min-height: 100px;
+}
+
+.formulario-crud button {
+  background-color: #4CAF50; /* Verde */
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.formulario-crud button:hover {
+  background-color: #43a047;
+}
+
+.formulario-crud button:last-child {
+  background-color: #f44336; /* Rojo para cancelar */
+}
+
+.formulario-crud button:last-child:hover {
+  background-color: #d32f2f;
+}
+
+/* Estilos para la tabla de propiedades */
+.tabla-propiedades table {
   width: 100%;
   border-collapse: collapse;
 }
 
-th, td {
+.tabla-propiedades th,
+.tabla-propiedades td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+.tabla-propiedades th {
+  background-color: #f2f2f2;
+  font-weight: bold;
+}
+
+.tabla-propiedades tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.tabla-propiedades button {
+  background-color: #2196F3; /* Azul para acciones */
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-right: 5px;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+}
+
+.tabla-propiedades button:hover {
+  background-color: #0b7dda;
+}
+.barra-superior {
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  justify-content: flex-end; /* Alinea los elementos a la derecha */
+  padding: 10px 0;
+  margin-bottom: 20px;
+}
+
+.perfil-usuario {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* Espacio entre el nombre y el botón */
+}
+
+.perfil-usuario span {
+  font-weight: 600;
+  color: #555;
+}
+
+.boton-cerrar-sesion {
+  background-color: #f44336; /* Un color rojo para "cerrar" */
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+}
+
+.boton-cerrar-sesion:hover {
+  background-color: #d32f2f;
+}
+/* Chat*/
+.chat-contenedor {
+  height: 200px;
+  max-width: 250px;
+  display: flex;
+  flex-direction: column;
+  position: fixed; 
+  bottom: 20px;   
+  right: 20px;    
+  z-index: 1000; 
+}
+.chat-mensajes {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+.mensaje {
   padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  max-width: 80%;
+}
+.mensaje-cliente {
+  background-color: #e3f2fd;
+  align-self: flex-end;
+}
+.mensaje-ia {
+  background-color: #c8e6c9;
+  align-self: flex-start;
+}
+.chat-form {
+  display: flex;
+  padding: 10px;
+  border-top: 1px solid #eee;
+}
+.chat-form input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+.chat-form button {
+  margin-left: 10px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
 }
